@@ -1,54 +1,77 @@
 ## 園児
 
-取得
+### 全件取得
+
 ```
-GET http://localhost:3000/api/children/{id}
+GET /api/children
 ```
 
-作成
-```
-POST http://localhost:3000/api/children
-
-{
+レスポンスボディ
+```json
+[{
+  "_id": "563c18760aadbd54221b46d9",
   "name" : "鈴木一郎",
   "birthday" : "2013-04-01",
   "sex" : "M"
-}
+}]
 ```
 
-更新
+### １件取得
 ```
-PUT http://localhost:3000/api/children/{id}
-
-{
-  "name" : "鈴木一郎",
-  "birthday" : "2013-04-01",
-  "sex" : "M"
-}
-```
-
-削除
-```
-DELETE http://localhost:3000/api/children/{id}
-```
-
-## カード
-
-### 単一のカード情報の取得
-```
-GET /api/cards/:id
+GET /api/children/{id}
 ```
 
 レスポンスボディ
 ```json
 {
-  "_id": "asdffdsa01234567",
-  "owner": "鈴木信長",
-  "children": ["563c18760aadbd54221b46d9"]
+  "_id": "563c18760aadbd54221b46d9",
+  "name" : "鈴木一郎",
+  "birthday" : "2013-04-01",
+  "sex" : "M",
+  "cards" : [{
+    "_id": "asdffdsa01234567",
+    "owner": "鈴木信長",
+    "children": ["563c18760aadbd54221b46d9"]
+  }]
 }
 ```
 
-### 全てのカード情報の取得
+### 登録
+```
+POST /api/children
+```
+
+リクエストボディ
+```json
+{
+  "name" : "鈴木一郎",
+  "birthday" : "2013-04-01",
+  "sex" : "M"
+}
+```
+
+### 更新
+```
+PUT /api/children/{id}
+```
+
+リクエストボディ
+```json
+{
+  "name" : "鈴木一郎",
+  "birthday" : "2013-04-01",
+  "sex" : "M"
+}
+```
+
+### 削除
+```
+DELETE /api/children/{id}
+```
+
+## カード
+
+### 全件取得
 ページングのためのパラメータが必要かも。
 ```
 GET /api/cards
@@ -62,7 +85,22 @@ GET /api/cards
   "children": ["563c18760aadbd54221b46d9"]
 }]
 ```
-### カードの登録
+
+### １件取得
+```
+GET /api/cards/{id}
+```
+
+レスポンスボディ
+```json
+{
+  "_id": "asdffdsa01234567",
+  "owner": "鈴木信長",
+  "children": ["563c18760aadbd54221b46d9"]
+}
+```
+
+### 登録
 ```
 POST /api/cards
 ```
@@ -76,9 +114,9 @@ POST /api/cards
 }
 ```
 
-### カードの更新
+### 更新
 ```
-PUT /api/cards/:id
+PUT /api/cards/{id}
 ```
 
 リクエストボディ
@@ -89,7 +127,7 @@ PUT /api/cards/:id
 }
 ```
 
-### カードの削除
+### 削除
 ```
-DELETE /api/cards/:id
+DELETE /api/cards/{id}
 ```
