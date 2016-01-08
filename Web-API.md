@@ -1,8 +1,42 @@
+## 園児
+
+取得
+```
+GET http://localhost:3000/api/children/{id}
+```
+
+作成
+```
+POST http://localhost:3000/api/children
+
+{
+  "name" : "鈴木一郎",
+  "birthday" : "2013-04-01",
+  "sex" : "M"
+}
+```
+
+更新
+```
+PUT http://localhost:3000/api/children/{id}
+
+{
+  "name" : "鈴木一郎",
+  "birthday" : "2013-04-01",
+  "sex" : "M"
+}
+```
+
+削除
+```
+DELETE http://localhost:3000/api/children/{id}
+```
+
 ## カード
 
 ### 単一のカード情報の取得
 ```
-GET /api/card/:id
+GET /api/cards/:id
 ```
 
 レスポンスボディ
@@ -17,7 +51,7 @@ GET /api/card/:id
 ### 全てのカード情報の取得
 ページングのためのパラメータが必要かも。
 ```
-GET /api/card
+GET /api/cards
 ```
 
 レスポンスボディ
@@ -30,7 +64,7 @@ GET /api/card
 ```
 ### カードの登録
 ```
-POST /api/card
+POST /api/cards
 ```
 
 リクエストボディ
@@ -44,7 +78,7 @@ POST /api/card
 
 ### カードの更新
 ```
-PUT /api/card/:id
+PUT /api/cards/:id
 ```
 
 リクエストボディ
@@ -57,5 +91,5 @@ PUT /api/card/:id
 
 ### カードの削除
 ```
-DELETE /api/card/:id
+DELETE /api/cards/:id
 ```
