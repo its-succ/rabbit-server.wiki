@@ -22,12 +22,12 @@
 ### 登退園を記録する
 #### 登園
 ```
-POST /api/record/enter
+POST /api/records/enter
 ```
 
 #### 退園
 ```
-POST /api/record/leave
+POST /api/records/leave
 ```
 
 #### リクエストボディ
@@ -39,28 +39,17 @@ POST /api/record/leave
 }
 ```
 
-`time`省略時はサーバ側の現在日時を使用
+- `time`省略時はサーバ側の現在日時を使用
 
 ### 登退園情報取得
-#### １ヶ月全園児
 ```
-GET /api/records/{yyyymm}
-```
-
-#### １日全園児
-```
-GET /api/records/{yyyymmdd}
+GET /api/records/{id}{?month,date,child}
 ```
 
-#### １ヶ月１園児
-```
-GET /api/records/{yyyymm}/{id}
-```
-
-#### １日１園児
-```
-GET /api/records/{yyyymmdd}/{id}
-```
+- `month` 対象の月を"yyyy-MM"で指定する
+- `date` 対象の日を"yyyy-MM-dd"で指定する
+- `child` 対象の園児のIDを指定する
+- `id`指定時は上記パラメータは無効
 
 #### レスポンスボディ
 ```json
