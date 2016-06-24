@@ -67,3 +67,29 @@ GET /api/records/{id}{?month,date,child}
   }
 }]
 ```
+
+### 登退園情報を更新する
+```
+PUT /api/records/{id}
+```
+
+#### リクエストボディ
+```json
+{
+  "child": "563c18760aadbd54221b46d9",
+  "date": "2016-05-31",
+  "enter": {
+    "card": "asdffdsa01234567",
+    "time": "2016-05-31 08:12:34"
+  },
+  "leave": {
+    "card": "asdffdsa01234567",
+    "time": "2016-05-31 16:23:45"
+  }
+}
+```
+
+### 登退園情報を削除する
+```
+DELETE /api/records/{id}
+```
