@@ -5,6 +5,7 @@
 |---|---|
 |child|園児のID|
 |card|カードのID|
+|date|日付|
 |time|日時|
 
 ### 登退園情報
@@ -35,6 +36,7 @@ POST /api/records/leave
 {
   "child": "563c18760aadbd54221b46d9",
   "card": "asdffdsa01234567",
+  "date": "2016-05-31",
   "time": "2016-05-31 08:12:34"
 }
 ```
