@@ -45,13 +45,13 @@ POST /api/records/leave
 
 ### 登退園情報取得
 ```
-GET /api/records/{id}{?month,date,child}
+GET /api/records/{id}{?month=yyyy-MM,date=yyyy-mm-dd,child=563c18760aadbd54221b46d9}
 ```
 
-- `month` 対象の月を"yyyy-MM"で指定する
+- `month` 対象の月を"yyyy-MM"で指定する（`date`指定時は本パラメータは無効）
 - `date` 対象の日を"yyyy-MM-dd"で指定する
 - `child` 対象の園児のIDを指定する
-- `id`指定時は上記パラメータは無効
+- `id`指定時は他パラメータは無効
 
 #### レスポンスボディ
 ```json
